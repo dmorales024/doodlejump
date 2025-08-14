@@ -1,0 +1,57 @@
+[gd_scene load_steps=9 format=3 uid="uid://blyvprbc81iay"]
+
+[ext_resource type="Texture2D" uid="uid://cml2v3tm0q535" path="res://assets/sprites/knight.png" id="1_dqlg7"]
+[ext_resource type="Script" path="res://scripts/doodle.gd" id="1_xilb3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpfdq"]
+atlas = ExtResource("1_dqlg7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6idgp"]
+atlas = ExtResource("1_dqlg7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6myat"]
+atlas = ExtResource("1_dqlg7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yqgh3"]
+atlas = ExtResource("1_dqlg7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r8k6x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpfdq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6idgp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6myat")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yqgh3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fd62h"]
+size = Vector2(10.5, 16)
+
+[node name="Doodle" type="CharacterBody2D"]
+z_index = 5
+script = ExtResource("1_xilb3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -13)
+sprite_frames = SubResource("SpriteFrames_r8k6x")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.25, -10)
+shape = SubResource("RectangleShape2D_fd62h")
